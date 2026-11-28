@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Windows-Lagerverwaltung von Oleksandr Lezhnov. C# und WPF, eine PHP-REST-API und PostgreSQL für überprüfbare Bestandsbuchungen.">
+  <title>Lagerverwaltung · Oleksandr Lezhnov</title>
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+  <header class="header"><div class="wrap header-inner">
+    <a class="brand" href="/">Oleksandr Lezhnov</a><a href="/#projekte">Softwareprojekte</a>
+  </div></header>
+  <main class="wrap article">
+    <p class="tags">C# · WPF · PHP · PostgreSQL</p>
+    <h1>Lagerverwaltung für Windows</h1>
+    <p class="lead">Artikel finden, Wareneingänge und Warenausgänge buchen und jede Änderung im Bewegungsprotokoll nachvollziehen.</p>
+    <p class="links"><a class="button primary" href="https://github.com/clsgvp-afk/developer-portfolio/tree/main/projects/lagerverwaltung">Quellcode und lokale Startanleitung</a><a class="button secondary" href="#gleichzeitig">Testfall lesen</a></p>
+    <figure class="figure">
+      <a href="./lagerverwaltung.webp"><img src="./lagerverwaltung.webp" width="1104" height="721" alt="Windows-Anwendung mit Artikelliste, Buchungsformular und Historie. Das Netzteil hat nach dem ersten Warenausgang einen Restbestand von eins. Ein zweiter Warenausgang wird abgelehnt."></a>
+      <figcaption class="caption">Screenshot der WPF-Anwendung nach zwei konkurrierenden Buchungen mit fiktiven Daten.</figcaption>
+    </figure>
+
+    <section id="gleichzeitig">
+      <h2>Zwei Buchungen für fünf Stück</h2>
+      <p>Zwei Fenster zeigen für dasselbe Netzteil einen Bestand von fünf Stück. Ein Fenster bucht vier Stück aus, das andere versucht drei Stück auszubuchen.</p>
+      <ol>
+        <li>Die erste Anfrage sperrt den Datensatz in PostgreSQL. Sie schreibt die Bestandsänderung und das Bewegungsprotokoll in derselben Transaktion.</li>
+        <li>Die zweite Anfrage prüft den Bestand nach Freigabe der Sperre. Die PHP-API sendet HTTP 409 und den noch verfügbaren Bestand.</li>
+        <li>Der WPF-Client zeigt die Ablehnung und lädt Bestand und Verlauf neu. Der Test bestätigt genau eine neue Bewegung.</li>
+      </ol>
+      <p>Bei einer unterbrochenen Antwort kann der Client dieselbe Buchungskennung erneut senden. Die API gibt den ursprünglichen Beleg zurück, wenn die Buchung bereits gespeichert war.</p>
+    </section>
+    <section>
+      <h2>Wie Client, API und Datenbank zusammenspielen</h2>
+      <dl>
+        <dt>C# und WPF</dt><dd>Artikelsuche, Mindestbestand, Buchungsformular und Bewegungsliste. Die Oberfläche zeigt Konflikte mit dem aktuellen Bestand an.</dd>
+        <dt>PHP und HTTP</dt><dd>JSON-Schnittstelle für Artikel und Bestandsbewegungen. Die API validiert Buchungen und unterscheidet ungültige Eingaben von Bestandskonflikten.</dd>
+        <dt>PostgreSQL</dt><dd>Zeilensperre beim Buchen, Bestandsgrenzen in der Tabelle und eine eindeutige Kennung für jede Bewegung.</dd>
+      </dl>
+      <p class="links"><a href="https://github.com/clsgvp-afk/developer-portfolio/blob/main/projects/lagerverwaltung/tests/check.py">Integrationstest auf GitHub</a><a href="https://github.com/clsgvp-afk/developer-portfolio/blob/main/projects/lagerverwaltung/api/index.php">PHP-Transaktion ansehen</a></p>
+    </section>
+  </main>
+  <footer class="footer"><div class="wrap"><span>Oleksandr Lezhnov · Achern</span><a href="/#kontakt">Kontakt</a></div></footer>
+</body>
+</html>
