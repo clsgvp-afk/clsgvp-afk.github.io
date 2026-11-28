@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Ein interaktives Softwareprojekt von Oleksandr Lezhnov. Rechnungen und Zahlungseingänge per SQLite abgleichen, Prüffälle untersuchen und einen CSV-Bericht exportieren.">
+  <title>Zahlungsabgleich · Oleksandr Lezhnov</title>
+  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="./abgleich.css">
+  <script src="./vendor/sql-wasm.js" defer></script>
+  <script src="./app.mjs" type="module"></script>
+</head>
+<body>
+  <a class="za-skip" href="#main">Zum Inhalt</a>
+  <header class="header"><div class="wrap header-inner">
+    <a class="brand" href="/">Oleksandr Lezhnov</a>
+    <a class="back-link" href="/#projekte">Alle Softwareprojekte</a>
+  </div></header>
+  <main class="wrap ledger-app" id="main">
+    <div class="intro">
+      <p class="stack">Python · SQLite · JavaScript</p>
+      <h1>Zahlungsabgleich</h1>
+      <p class="lead">Welche Zahlung gehört zu welcher Rechnung? Der Abgleich zeigt jeden Treffer mit Begründung und legt mehrdeutige Fälle zur Prüfung vor.</p>
+      <div class="links"><a href="#technik">So funktioniert der Abgleich</a><a href="https://github.com/clsgvp-afk/clsgvp-afk.github.io/tree/main/projekte/zahlungsabgleich">Quellcode auf GitHub</a></div>
+    </div>
+
+    <section class="workbench" aria-labelledby="results-title">
+      <div class="workbench-head">
+        <div><p class="stack" id="dataset">Demodaten</p><h2 id="results-title">Ergebnisübersicht</h2></div>
+        <button type="button" class="control" id="export" disabled>Bericht als CSV</button>
+      </div>
+      <p id="notice" role="status">Beispieldaten werden geladen …</p>
+      <noscript>Die interaktive Ansicht benötigt JavaScript. Im verlinkten Quellcode gibt es das Python-Programm für die lokale Ausführung.</noscript>
+      <div id="results" hidden>
+        <dl class="totals">
+          <div><dt>Zugeordnet</dt><dd id="matched"></dd></div>
+          <div><dt>Prüfen</dt><dd id="review"></dd></div>
+          <div><dt>Ohne Treffer</dt><dd id="missing"></dd></div>
+        </dl>
+        <div class="filterbar" id="ergebnisse">
+          <div class="filters" role="group" aria-label="Zahlungen nach Status filtern">
+            <button type="button" aria-pressed="true" data-status="Alle">Alle</button>
+            <button type="button" aria-pressed="false" data-status="Zugeordnet">Zugeordnet</button>
+            <button type="button" aria-pressed="false" data-status="Prüfen">Prüfen</button>
+            <button type="button" aria-pressed="false" data-status="Ohne Treffer">Ohne Treffer</button>
+          </div>
+          <span id="visible-count" aria-live="polite"></span>
+        </div>
+        <table class="payments">
+          <caption class="sr-only">Zahlungseingänge mit Ergebnis und Begründung</caption>
+          <thead><tr><th scope="col">Zahlung / Kunde</th><th scope="col" class="amount">Betrag</th><th scope="col">Rechnung</th><th scope="col">Ergebnis</th></tr></thead>
+          <tbody id="payments"></tbody>
+        </table>
+        <p id="empty" hidden>Für diese Auswahl gibt es keine Zahlungen.</p>
+        <button class="control more" type="button" id="more" hidden>Weitere Zahlungen anzeigen</button>
+        <details class="outstanding">
+          <summary>Rechnungen ohne Zuordnung <span id="open-count"></span></summary>
+          <div id="open-invoices"></div>
+        </details>
+      </div>
+    </section>
+
+    <details class="import-panel" id="import">
+      <summary>Eigene CSV-Dateien ausprobieren</summary>
+      <p>Beide Dateien werden im Browser verarbeitet. Verwende UTF-8, Semikolon als Trennzeichen und Eurobeträge ohne Tausendertrennzeichen. Pro Datei sind 2.000 Zeilen mit Daten und 512 KiB möglich.</p>
+      <p class="links"><a href="./beispiele/rechnungen.csv" download>Beispielrechnungen herunterladen</a><a href="./beispiele/zahlungen.csv" download>Beispielzahlungen herunterladen</a></p>
+      <form id="import-form">
+        <div class="file-grid">
+          <label>Rechnungen <input type="file" name="rechnungen" accept=".csv,text/csv" required></label>
+          <label>Zahlungen <input type="file" name="zahlungen" accept=".csv,text/csv" required></label>
+        </div>
+        <div class="import-actions">
+          <button class="control accent" id="submit-import" type="submit" disabled>Dateien abgleichen</button>
+          <button class="control" id="restore" type="button">Beispieldaten laden</button>
+        </div>
+        <p id="import-message" role="status"></p>
+      </form>
+    </details>
+
+    <section class="technical" id="technik">
+      <h2>Wie die Zuordnung entsteht</h2>
+      <dl>
+        <div><dt>Mit Rechnungsnummer</dt><dd>Eine einzelne Referenz führt zum Treffer, wenn Kundennummer und Betrag übereinstimmen. Mehrfache Referenzen und Abweichungen erhalten eine Begründung.</dd></div>
+        <div><dt>Ohne Rechnungsnummer</dt><dd>Ein Treffer entsteht nur, wenn genau eine freie Rechnung und eine referenzlose Zahlung denselben Kunden und Betrag haben. Eine bereits referenzierte Rechnung bleibt reserviert.</dd></div>
+        <div><dt>Ein Regelwerk für zwei Laufzeiten</dt><dd>Eine SQL-View entscheidet über jede Zuordnung. Die Webanwendung führt sie mit SQLite in WebAssembly aus, die Python-CLI mit dem Modul <code>sqlite3</code>. Beide rechnen in ganzen Cent.</dd></div>
+      </dl>
+      <p>Das Beispiel bildet einzelne Zahlungen in Euro ab. Teilzahlungen und Sammelüberweisungen erfordern eine manuelle Prüfung.</p>
+      <div class="links"><a href="https://github.com/clsgvp-afk/clsgvp-afk.github.io/blob/main/projekte/zahlungsabgleich/schema.sql">SQL-Regeln lesen</a><a href="https://github.com/clsgvp-afk/clsgvp-afk.github.io/blob/main/projekte/zahlungsabgleich/test_abgleich.py">Testfälle ansehen</a></div>
+    </section>
+  </main>
+  <footer class="footer"><div class="wrap"><span>Oleksandr Lezhnov · Achern</span><a href="/#kontakt">Kontakt</a></div></footer>
+</body>
+</html>
