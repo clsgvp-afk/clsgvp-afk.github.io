@@ -9,7 +9,7 @@ const maxRows = 2000;
 function* records(text) {
   let source = text.replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n");
   if (source && !source.endsWith("\n")) source += "\n";
-  let line = 1;
+  let line = 1, start = 0, firstLine = 1;
   let fields = [], field = "";
   let quoted = false, closedQuote = false;
   for (let i = 0; i < source.length; i++) {
@@ -31,7 +31,9 @@ function* records(text) {
       closedQuote = false;
     } else if (c === "\n") {
       if (fields.length || field || closedQuote) fields.push(field);
-      yield { fields, line };
+      yield { fields, line, firstLine, raw: source.slice(start, i) };
+      start = i + 1;
+      firstLine = line + 1;
       line++;
       fields = [];
       field = "";
@@ -61,7 +63,7 @@ function cents(value) {
   return total;
 }
 
-export function parseRows(text, kind) {
+export function parseRows(text, kind, sources) {
   const expected = columns[kind];
   const input = records(text);
   const header = input.next().value?.fields;
@@ -69,7 +71,7 @@ export function parseRows(text, kind) {
     throw new Error("Erwartete Kopfzeile: " + expected.join(";"));
   }
   const seen = new Set(), rows = [];
-  for (const { fields, line } of input) {
+  for (const { fields, line, firstLine, raw } of input) {
     if (!fields.length) continue;
     try {
       if (fields.length !== expected.length) throw new Error(expected.length + " Felder erwartet.");
@@ -80,6 +82,7 @@ export function parseRows(text, kind) {
       seen.add(id);
       const row = [id, identifier(rawCustomer), cents(rawAmount)];
       if (kind === "zahlungen") row.push(reference ? identifier(reference) : null);
+      sources?.set(id, { firstLine, line, raw });
       rows.push(row);
     } catch (error) {
       throw new Error("Zeile " + line + ": " + error.message);

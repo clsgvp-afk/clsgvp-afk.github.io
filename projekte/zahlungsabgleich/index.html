@@ -14,22 +14,44 @@
   <a class="za-skip" href="#main">Zum Inhalt</a>
   <header class="header"><div class="wrap header-inner">
     <a class="brand" href="/">Oleksandr Lezhnov</a>
-    <a class="back-link" href="/#projekte">Alle Softwareprojekte</a>
+    <a class="back-link" href="/#projekte">Alle Projekte</a>
   </div></header>
   <main class="wrap ledger-app" id="main">
     <div class="intro">
       <p class="stack">Python · SQLite · JavaScript</p>
       <h1>Zahlungsabgleich</h1>
       <p class="lead">Welche Zahlung gehört zu welcher Rechnung? Der Abgleich zeigt jeden Treffer mit Begründung und legt mehrdeutige Fälle zur Prüfung vor.</p>
-      <div class="links"><a href="#technik">So funktioniert der Abgleich</a><a href="https://github.com/clsgvp-afk/clsgvp-afk.github.io/tree/main/projekte/zahlungsabgleich">Quellcode auf GitHub</a></div>
+      <div class="links demo-links">
+        <a href="?ansicht=pruefen#ergebnisse" class="control accent">Beispiel ausprobieren</a>
+        <a href="./beispiele/beispieldaten.zip" download>Beispieldaten herunterladen</a>
+        <a href="#import" id="own">Eigene CSV prüfen</a>
+      </div>
     </div>
 
+    <div id="ergebnisse" tabindex="-1">
+      <section id="example" aria-labelledby="example-title">
+        <div id="proof">
+          <div class="example-top"><p class="stack" id="kind">Gespeichertes Beispiel · Synthetische Daten</p><span class="state check" id="verdict">Prüfen</span></div>
+          <h2 id="example-title">ZE-103 · 720,00 €</h2>
+          <p id="reason">Die Referenz fehlt. Für KD-318 sind zwei Rechnungen über je 720,00 € offen. Keine davon lässt sich eindeutig zuordnen.</p>
+          <ol id="source-lines">
+            <li><span>zahlungen.csv · Zeile 4</span><code>ZE-103;KD-318;720,00;</code></li>
+            <li><span>rechnungen.csv · Zeile 4</span><code>RE-26043;KD-318;720,00</code></li>
+            <li><span>rechnungen.csv · Zeile 5</span><code>RE-26044;KD-318;720,00</code></li>
+          </ol>
+        </div>
+        <div class="links proof-actions">
+          <button type="button" class="control accent" id="quick-export" hidden>Alle 7 Zahlungen als CSV exportieren</button>
+          <a href="#technik">SQL-Regeln verstehen</a>
+        </div>
+      </section>
+    </div>
     <section class="workbench" aria-labelledby="results-title">
       <div class="workbench-head">
         <div><p class="stack" id="dataset">Demodaten</p><h2 id="results-title">Ergebnisübersicht</h2></div>
         <button type="button" class="control" id="export" disabled>Bericht als CSV</button>
       </div>
-      <p id="notice" role="status">Beispieldaten werden geladen …</p>
+      <p id="notice" role="status">Interaktiver Abgleich noch nicht geladen.</p>
       <noscript>Die interaktive Ansicht benötigt JavaScript. Im verlinkten Quellcode gibt es das Python-Programm für die lokale Ausführung.</noscript>
       <div id="results" hidden>
         <dl class="totals">
@@ -37,7 +59,7 @@
           <div><dt>Prüfen</dt><dd id="review"></dd></div>
           <div><dt>Ohne Treffer</dt><dd id="missing"></dd></div>
         </dl>
-        <div class="filterbar" id="ergebnisse">
+        <div class="filterbar">
           <div class="filters" role="group" aria-label="Zahlungen nach Status filtern">
             <button type="button" aria-pressed="true" data-status="Alle">Alle</button>
             <button type="button" aria-pressed="false" data-status="Zugeordnet">Zugeordnet</button>
@@ -61,8 +83,8 @@
     </section>
 
     <details class="import-panel" id="import">
-      <summary>Eigene CSV-Dateien ausprobieren</summary>
-      <p>Beide Dateien werden im Browser verarbeitet. Verwende UTF-8, Semikolon als Trennzeichen und Eurobeträge ohne Tausendertrennzeichen. Pro Datei sind 2.000 Zeilen mit Daten und 512 KiB möglich.</p>
+      <summary>Eigene CSV prüfen</summary>
+      <p>Beide Dateien werden lokal im Browser verarbeitet und nicht hochgeladen. Verwende UTF-8, Semikolon als Trennzeichen und Eurobeträge ohne Tausendertrennzeichen. Pro Datei sind 2.000 Zeilen mit Daten und 512 KiB möglich. Die Spaltenfolge steht in den Beispieldateien. Teil- und Sammelzahlungen werden nicht automatisch aufgeteilt. Die Beispiele enthalten ausschließlich fiktive Daten.</p>
       <p class="links"><a href="./beispiele/rechnungen.csv" download>Beispielrechnungen herunterladen</a><a href="./beispiele/zahlungen.csv" download>Beispielzahlungen herunterladen</a></p>
       <form id="import-form">
         <div class="file-grid">
@@ -85,7 +107,7 @@
         <div><dt>Ein Regelwerk für zwei Laufzeiten</dt><dd>Eine SQL-View entscheidet über jede Zuordnung. Die Webanwendung führt sie mit SQLite in WebAssembly aus, die Python-CLI mit dem Modul <code>sqlite3</code>. Beide rechnen in ganzen Cent.</dd></div>
       </dl>
       <p>Das Beispiel bildet einzelne Zahlungen in Euro ab. Teilzahlungen und Sammelüberweisungen erfordern eine manuelle Prüfung.</p>
-      <div class="links"><a href="https://github.com/clsgvp-afk/clsgvp-afk.github.io/blob/main/projekte/zahlungsabgleich/schema.sql">SQL-Regeln lesen</a><a href="https://github.com/clsgvp-afk/clsgvp-afk.github.io/blob/main/projekte/zahlungsabgleich/test_abgleich.py">Testfälle ansehen</a></div>
+      <div class="links"><a href="https://github.com/clsgvp-afk/clsgvp-afk.github.io/blob/main/projekte/zahlungsabgleich/schema.sql">SQL-Regeln lesen</a><a href="https://github.com/clsgvp-afk/clsgvp-afk.github.io/blob/main/projekte/zahlungsabgleich/test_abgleich.py">Python-Tests</a><a href="https://github.com/clsgvp-afk/clsgvp-afk.github.io/blob/main/projekte/zahlungsabgleich/test_browser.mjs">Vergleichstest</a><a href="https://github.com/clsgvp-afk/clsgvp-afk.github.io/tree/main/projekte/zahlungsabgleich">Quellcode</a></div>
     </section>
   </main>
   <footer class="footer"><div class="wrap"><span>Oleksandr Lezhnov · Achern</span><a href="/#kontakt">Kontakt</a></div></footer>

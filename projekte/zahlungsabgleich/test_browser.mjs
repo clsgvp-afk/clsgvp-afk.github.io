@@ -40,3 +40,31 @@ test("a header-only batch returns an exportable empty report", () => {
   assert.equal(result.report.length, 0);
   assert.equal(reportCsv(result.report), "zahlung;kunde;betrag_eur;referenz;rechnung;status;grund\n");
 });
+
+test("ZE-103 stays unassigned, ZE-104 flags a precise amount mismatch", () => {
+  const { report } = reconcile(SQL, schema, input("rechnungen"), input("zahlungen"));
+  const lookup = id => report.find(row => row.zahlung === id);
+  const a = lookup("ZE-103");
+  assert.deepEqual([a.status, a.rechnung, a.betrag_eur], ["Prüfen", null, "720,00"]);
+  assert.match(a.grund, /Mehrere freie Rechnungen/);
+  const b = lookup("ZE-104");
+  assert.deepEqual([b.status, b.rechnung, b.betrag_eur], ["Prüfen", null, "930,00"]);
+  assert.match(b.grund, /Betrag weicht/);
+  assert.throws(() => parseRows("rechnung;kunde;betrag_eur\nR;K;24,001", "rechnungen"), /Eurobetrag/);
+});
+
+test("saved example references the original CSV records with correct line numbers", () => {
+  const html = read("index.html");
+  const refs = [...html.matchAll(/<li><span>(\w+\.csv) · Zeile (\d+)<\/span><code>([^<]+)<\/code><\/li>/g)];
+  assert.equal(refs.length, 3);
+  for (const [, file, number, line] of refs) {
+    assert.equal(read("beispiele/" + file).split(/\r?\n/)[Number(number) - 1], line);
+  }
+});
+
+test("evidence retains original line positions, quoting and case after normalization", () => {
+  const sources = new Map();
+  const csv = 'rechnung;kunde;betrag_eur\r\n\r\n"re-1";kd;720,00\r\n';
+  assert.deepEqual(parseRows(csv, "rechnungen", sources), [["RE-1", "KD", 72000]]);
+  assert.deepEqual(sources.get("RE-1"), { firstLine: 3, line: 3, raw: '"re-1";kd;720,00' });
+});

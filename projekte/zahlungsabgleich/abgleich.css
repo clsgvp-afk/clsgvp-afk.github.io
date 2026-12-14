@@ -88,3 +88,41 @@ summary span { color: var(--muted); }
   .totals dt { font-size: .82rem; }
   .technical { margin-top: 32px; }
 }
+/* The static result remains readable before SQLite is ready and without JS. */
+:root {--bg:#fcfdfc;--ink:#19272b;--muted:#46595e;--ledger:#09675f;--blue:var(--ledger);--line:#d4dfde;--ledger-soft:#e3f3ef;--review-ink:#174b46;--review-soft:#e0efed}
+@media (prefers-color-scheme:dark) {
+ :root {--bg:#11191b;--surface:#192426;--ink:#f2f6f5;--muted:#c0cfce;--line:#324448;--ledger:#89d6c6;--ledger-soft:#183f39;--review-ink:#c2f0e5;--review-soft:#294743;--soft:#263639}
+}
+:focus-visible {outline-color:var(--ledger)}
+.demo-links, .proof-actions {align-items:center}
+.demo-links .control {text-decoration:none}
+#ergebnisse {scroll-margin-top:18px}
+#example {border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface);margin-bottom:26px}
+#proof {padding:24px clamp(18px,3vw,36px);background:var(--surface)}
+.example-top {display:flex;align-items:center;justify-content:space-between;gap:12px}
+.example-top p {margin:0}
+#example-title {margin:6px 0;font-size:1.75rem}
+#reason {font-size:1rem;margin:0 0 15px;max-width:70ch;color:var(--muted)}
+#source-lines {margin:0;padding:0;list-style:none}
+#source-lines li {display:grid;grid-template-columns: minmax(195px, .7fr) 1fr;gap:12px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:.92rem;color:var(--muted)}
+#source-lines code {color:var(--ink);font:500 1rem/1.45 Consolas,monospace}
+.proof-actions {margin:0;padding:0 clamp(18px,3vw,36px) 25px}
+#import,.technical, #results-title {scroll-margin-top:20px}
+#notice {min-height:1.4em}
+@media(max-width:640px) {
+  .header-inner {gap:3px 20px; padding:14px 0}
+  .intro h1 {font-size:clamp(1.7rem,8vw,2.1rem)}
+  .intro .lead {font-size:1rem}
+  #source-lines li {grid-template-columns:1fr;gap:1px}
+  #source-lines code {font-size:.92rem}
+  .demo-links,.proof-actions {gap:14px}
+  #proof {padding-block:18px}
+  #source-lines span {font-size:.8rem}
+  .file-grid {grid-template-columns:minmax(0,1fr)}
+  .file-grid label {min-width:0}
+}
+
+.evidence .records {padding:0;list-style:none}
+.records li {margin-top:8px;display:grid;gap:2px;overflow-wrap:anywhere}
+.records span {color:var(--muted);font-size:.8rem}
+.records code {font-size:.88rem;white-space:pre-wrap;overflow-wrap:anywhere}

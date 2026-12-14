@@ -47,3 +47,13 @@ Mit Node.js 22+ und Python im Suchpfad prüft `node --test test_browser.mjs` unt
 | [test_abgleich.py](test_abgleich.py) und [test_browser.mjs](test_browser.mjs) | Mehrdeutigkeiten, Referenzvorrang, Reihenfolge, Eingabegrenzen und Laufzeitvergleich |
 
 Die Browser-Laufzeit ist [sql.js 1.17.0](https://www.npmjs.com/package/sql.js/v/1.17.0). Die unveränderten Distributionsdateien und die zugehörigen Lizenzhinweise liegen in [vendor/](vendor/).
+
+## Einen Prüffall bis zum Export verfolgen
+
+1. [Beispiel ausprobieren](https://clsgvp-afk.github.io/projekte/zahlungsabgleich/?ansicht=pruefen#ergebnisse). ZE-103 hat keine Referenz. In Zeile 4 und 5 der Rechnungen stehen zwei freie Belege für KD-318 über jeweils 720,00 €.
+2. Der Abgleich lässt die Zuordnung offen. Unter „CSV-Zeilen anzeigen“ lassen sich auch bei eigenen Dateien die betreffenden Datensätze mit Zeilennummern vergleichen.
+3. Den Bericht als CSV exportieren. Der Export enthält alle sieben Beispielzahlungen, auch wenn nur Prüffälle eingeblendet sind. Bei einem ungültigen Import bleibt der letzte gültige Bericht erhalten.
+
+Die Daten im Download sind synthetisch. „Gespeichertes Beispiel“ ist ohne JavaScript oder bei Ladeproblemen sichtbar. Erst „Live im Browser“ bedeutet, dass SQLite den Fall neu berechnet hat. Die Anwendung lädt die Laufzeit, SQL und Beispieldaten von der eigenen Website. Die Dateiimporte werden weder hochgeladen noch dauerhaft gespeichert.
+
+Der Workflow „Zahlungsabgleich“ ist für Python- und Node-Tests bei Änderungen in diesem Ordner konfiguriert. Der Node-Test vergleicht den vollständigen CSV-Bericht der WebAssembly-Laufzeit mit der Python-CLI. Eine Prüfung der Bedienoberfläche ist davon getrennt.

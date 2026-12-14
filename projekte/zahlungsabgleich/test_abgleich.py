@@ -4,6 +4,7 @@ import io
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from zipfile import ZipFile
 
 from abgleich import HEADERS, ROOT, cents, read_rows, write_report
 
@@ -15,6 +16,13 @@ def report(invoices, payments):
 
 
 class MatchingTests(unittest.TestCase):
+    def test_download_contains_both_current_example_files(self):
+        with ZipFile(ROOT / "beispiele/beispieldaten.zip") as archive:
+            self.assertCountEqual(archive.namelist(), ["rechnungen.csv", "zahlungen.csv"])
+            for name in archive.namelist():
+                stored = archive.read(name).decode("utf-8").splitlines()
+                self.assertEqual(stored, (ROOT / "beispiele" / name).read_text(encoding="utf-8").splitlines())
+
     def test_examples_account_for_every_payment_and_match_each_invoice_once(self):
         invoices = read_rows(ROOT / "beispiele/rechnungen.csv", "rechnungen")
         payments = read_rows(ROOT / "beispiele/zahlungen.csv", "zahlungen")

@@ -36,8 +36,7 @@ function getRuntime() {
   return runtime;
 }
 
-async function inputRows(kind, useFiles) {
-  const file = useFiles ? byId("import-form").elements[kind].files[0] : null;
+async function inputRows(kind, useFiles, sources, file) {
   try {
     if (useFiles && !file) throw new Error("Bitte eine CSV-Datei wählen.");
     if (file && file.size > maxBytes) throw new Error("Maximal 512 KiB pro Datei.");
@@ -52,17 +51,29 @@ async function inputRows(kind, useFiles) {
     } else {
       text = await resource("./beispiele/" + kind + ".csv");
     }
-    return parseRows(text, kind);
+    sources[kind] = new Map();
+    return parseRows(text, kind, sources[kind]);
   } catch (error) {
     throw new Error((file?.name || kind + ".csv") + ": " + error.message);
   }
 }
 
+function sourceLine(kind, id) {
+  const { firstLine, line, raw } = current.sources[kind].get(id);
+  const position = firstLine === line ? "Zeile " + line : "Zeilen " + firstLine + "–" + line;
+  const item = element("li");
+  item.append(element("span", current.names[kind] + " · " + position), element("code", raw));
+  return item;
+}
+
 function invoiceDetails(entry) {
   const details = element("details", null, "evidence");
-  details.append(element("summary", "Rechnungen einsehen"));
+  details.append(element("summary", "CSV-Zeilen anzeigen"));
   details.addEventListener("toggle", () => {
-    if (!details.open || details.childElementCount > 1) return;
+    if (!details.isConnected || !details.open || details.childElementCount > 1) return;
+    const records = element("ul", null, "records");
+    records.append(sourceLine("zahlungen", entry.zahlung));
+    details.append(records);
     const paid = Number(entry.betrag_eur.replace(",", ""));
     const related = current.invoices.filter(([id, customer, amount]) =>
       entry.referenz ? id === entry.referenz : customer === entry.kunde && amount === paid);
@@ -70,11 +81,11 @@ function invoiceDetails(entry) {
       details.append(element("p", "Die Referenz ist im Rechnungsimport nicht enthalten."));
       return;
     }
-    const list = element("ul");
-    for (const [id, customer, amount] of related) {
-      list.append(element("li", id + " · " + customer + " · " + euro.format(amount / 100)));
+    for (const [id] of related) {
+      const row = sourceLine("rechnungen", id);
+      if (!entry.referenz && current.reserved.has(id)) row.append(element("span", "Bereits referenziert"));
+      records.append(row);
     }
-    details.append(list);
     if (entry.referenz && paid !== related[0][2]) {
       details.append(element("p", "Differenz (Zahlung − Rechnung) " + euro.format((paid - related[0][2]) / 100)));
     }
@@ -126,6 +137,30 @@ function renderInvoices() {
   container.replaceChildren(list);
 }
 
+// Never mix uploaded records into the saved example.
+function showExample(useFiles) {
+  const panel = byId("example");
+  panel.hidden = true;
+  byId("quick-export").hidden = true;
+  if (useFiles) return;
+  const entry = current.report.find(row => row.zahlung === "ZE-103");
+  if (!entry || entry.status !== "Prüfen" || entry.referenz || entry.rechnung) return;
+  const cents = Number(entry.betrag_eur.replace(",", ""));
+  const candidates = current.unassigned.filter(([, customer, amount]) =>
+    customer === entry.kunde && amount === cents);
+  if (candidates.length !== 2) return;
+  const rows = [sourceLine("zahlungen", entry.zahlung),
+    ...candidates.map(([id]) => sourceLine("rechnungen", id))];
+  byId("kind").textContent = "Live im Browser · Synthetische Daten";
+  byId("verdict").textContent = entry.status;
+  byId("example-title").textContent = entry.zahlung + " · " + euro.format(cents / 100);
+  byId("reason").textContent = "Die Referenz fehlt. Für " + entry.kunde + " sind zwei Rechnungen über je "
+    + euro.format(cents / 100) + " offen. Keine davon lässt sich eindeutig zuordnen.";
+  byId("source-lines").replaceChildren(...rows);
+  byId("quick-export").textContent = "Alle " + current.report.length + " Zahlungen als CSV exportieren";
+  byId("quick-export").hidden = panel.hidden = false;
+}
+
 async function loadData(useFiles) {
   if (busy) return;
   busy = true;
@@ -134,13 +169,23 @@ async function loadData(useFiles) {
   byId("restore").disabled = byId("submit-import").disabled = true;
   message.textContent = "";
   try {
+    const files = byId("import-form").elements;
+    const picked = { rechnungen: files.rechnungen.files[0], zahlungen: files.zahlungen.files[0] };
+    const sources = {};
     const [[SQL, schema], invoices, payments] = await Promise.all([
-      getRuntime(), inputRows("rechnungen", useFiles), inputRows("zahlungen", useFiles),
+      getRuntime(), inputRows("rechnungen", useFiles, sources, useFiles ? picked.rechnungen : null),
+      inputRows("zahlungen", useFiles, sources, useFiles ? picked.zahlungen : null),
     ]);
-    current = reconcile(SQL, schema, invoices, payments);
+    const names = {};
+    for (const kind of Object.keys(sources)) {
+      names[kind] = useFiles ? picked[kind].name : kind + ".csv";
+    }
+    const reserved = new Set(payments.map(row => row[3]).filter(Boolean));
+    current = { ...reconcile(SQL, schema, invoices, payments), names, sources, reserved };
+    showExample(useFiles);
     filter = useFiles ? "Alle" : initialFilter;
     limit = pageSize;
-    byId("dataset").textContent = useFiles ? "Eigene CSV-Dateien" : "Demodaten";
+    byId("dataset").textContent = useFiles ? "Eigene CSV-Dateien" : "Synthetische Beispieldaten";
     byId("notice").textContent = current.invoices.length + (current.invoices.length === 1 ? " Rechnung · " : " Rechnungen · ")
       + current.report.length + (current.report.length === 1 ? " Zahlungseingang" : " Zahlungseingänge");
     for (const [id, status] of [["matched", "Zugeordnet"], ["review", "Prüfen"], ["missing", "Ohne Treffer"]]) {
@@ -152,19 +197,21 @@ async function loadData(useFiles) {
     if (document.querySelector(".outstanding").open) renderInvoices();
     byId("results").hidden = false;
     byId("export").disabled = false;
-    if (firstLoad && location.hash === "#ergebnisse") byId("ergebnisse").scrollIntoView({ behavior: "instant" });
+    if (firstLoad && ["#ergebnisse", "#technik", "#import"].includes(location.hash)) {
+      byId(location.hash.slice(1)).scrollIntoView({ behavior: "instant" });
+    }
     if (useFiles) {
       const link = element("a", "Ergebnis ansehen");
       link.href = "#results-title";
-      message.replaceChildren("Abgleich abgeschlossen. ", link);
+      message.replaceChildren("Abgleich abgeschlossen. ", link, " und bei Prüffällen die CSV-Zeilen öffnen.");
     }
     else {
       byId("import-form").reset();
       if (byId("import").open) message.textContent = "Beispieldaten geladen.";
     }
   } catch (error) {
-    if (!current) byId("notice").textContent = "Abgleich konnte nicht geladen werden. Unter „Eigene CSV-Dateien ausprobieren“ kannst du es erneut versuchen.";
-    message.textContent = error.message;
+    if (!current) byId("notice").textContent = "Der interaktive Abgleich ist nicht verfügbar. Oben steht das gespeicherte Beispiel.";
+    message.textContent = error.message + (current ? " Der bisherige Bericht bleibt unverändert." : "");
     if (!current) byId("import").open = true;
   } finally {
     busy = false;
@@ -185,6 +232,12 @@ document.querySelector(".outstanding").addEventListener("toggle", event => {
 });
 byId("import-form").addEventListener("submit", event => { event.preventDefault(); loadData(true); });
 byId("restore").addEventListener("click", () => loadData(false));
+byId("own").addEventListener("click", () => {
+  byId("import").open = true;
+  byId("import").querySelector("summary").focus();
+});
+if (location.hash === "#import") byId("import").open = true;
+byId("quick-export").addEventListener("click", () => byId("export").click());
 byId("export").addEventListener("click", () => {
   const href = URL.createObjectURL(new Blob([reportCsv(current.report)], { type: "text/csv;charset=utf-8" }));
   const a = element("a");

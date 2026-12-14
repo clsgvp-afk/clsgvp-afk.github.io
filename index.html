@@ -2,85 +2,151 @@
 <html lang="de">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="description" content="Oleksandr Lezhnov, Junior Softwareentwickler aus Achern. Windows-Lagerverwaltung mit C#, PHP und PostgreSQL, interaktiver Zahlungsabgleich in Python und Java-Ressourcenverarbeitung.">
-  <title>Oleksandr Lezhnov · Softwareentwicklung</title>
-  <link rel="stylesheet" href="/assets/site.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Oleksandr Lezhnov entwickelt Windows-Anwendungen, REST-APIs und Werkzeuge für die Datenverarbeitung. Vier Windows-Projekte und ein interaktiver Zahlungsabgleich.">
+  <title>Windows-Anwendungen, REST-APIs und Datenverarbeitung · Oleksandr Lezhnov</title>
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script defer src="/assets/aufnahmen.js"></script>
   <link rel="stylesheet" href="/assets/portfolio.css">
 </head>
-<body class="portfolio-page">
-  <a class="skip-link" href="#inhalt">Zum Inhalt</a>
-  <header class="header"><div class="wrap header-inner">
+<body class="home">
+  <a class="skip" href="#inhalt">Zum Inhalt</a>
+  <header class="mast"><div class="frame">
     <a class="brand" href="/">Oleksandr Lezhnov</a>
-    <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menü</button>
-    <nav class="nav" id="nav" aria-label="Hauptnavigation"><a href="#projekte">Softwareprojekte</a><a href="#lebenslauf">Lebenslauf</a><a href="#kontakt">Kontakt</a></nav>
+    <nav id="nav" aria-label="Hauptnavigation">
+      <a href="/#projekte">Projekte</a><a href="/#lebenslauf">Lebenslauf</a><a href="/#kontakt">Kontakt</a>
+      <a class="git" href="https://github.com/clsgvp-afk">GitHub <svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+    </nav>
   </div></header>
-  <main class="wrap" id="inhalt">
-    <section class="showcase" aria-labelledby="intro-title">
-      <div class="profile">
-        <h1 id="intro-title">Junior-<wbr>Softwareentwickler</h1>
-        <ul class="language-list" aria-label="Programmiersprachen"><li>Python</li><li>Java</li><li>PHP</li><li>C#</li></ul>
-        <p class="lead">Ich bin Oleksandr Lezhnov. Ich entwickle einen Windows-Client für Lagerbestände, Werkzeuge für den Zahlungsabgleich und Programme zur Verarbeitung großer ZIP-Archive.</p>
-        <p class="availability">Achern · Teilzeit · 100 % remote</p>
-        <div class="actions"><a class="button primary" href="#projekte">Projekte ansehen</a><a class="button secondary" href="/cv.pdf?v=20261129" download="Lebenslauf-Oleksandr-Lezhnov.pdf">Lebenslauf (PDF)</a></div>
+  <main id="inhalt" class="frame">
+    <section class="intro" aria-labelledby="intro-title">
+      <div>
+        <p class="role">Junior Softwareentwickler</p>
+        <h1 id="intro-title">Windows-Anwendungen,<br> REST-APIs und<br> <span>Datenverarbeitung.</span></h1>
+        <p class="lead">Meine Anwendungen verhindern doppelte Lagerbuchungen und zeigen bei unklaren Zahlungen die passenden CSV-Zeilen.</p>
+        <div class="actions">
+          <a class="button primary" href="/projekte/lagerverwaltung/">Lagerverwaltung ansehen <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+          <a class="button" href="/cv.pdf"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M5 2h9l5 5v15H5zM14 2v6h5M8 12h8M8 16h6"/></svg> Lebenslauf (PDF)</a>
+        </div>
+        <p class="location"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>Achern <span>·</span> Teilzeit <span>·</span> 100 % remote</p>
       </div>
-      <article class="featured" aria-labelledby="featured-title">
-        <p class="feature-stack">Python · SQLite · JavaScript</p>
-        <h2 id="featured-title">Zahlungsabgleich</h2>
-        <p class="feature-description">Ein Werkzeug für offene Rechnungen. Jede Zuordnung lässt sich bis zur einzelnen Zahlung nachvollziehen.</p>
-        <figure class="sample">
-          <figcaption>Beispieldaten <span>8 Rechnungen · 7 Zahlungen</span></figcaption>
-          <div class="distribution" aria-hidden="true"><i></i><i></i><i></i></div>
-          <dl><div><dt>Zugeordnet</dt><dd>4</dd></div><div><dt>Prüfen</dt><dd>2</dd></div><div><dt>Ohne Treffer</dt><dd>1</dd></div></dl>
-        </figure>
-        <div class="feature-links"><a class="demo-link" href="/projekte/zahlungsabgleich/">Demo öffnen</a><a href="/projekte/zahlungsabgleich/?ansicht=pruefen#ergebnisse">Prüffälle ansehen</a></div>
-      </article>
+      <figure id="featured-title">
+        <a class="screen shot" href="/projekte/lagerverwaltung/nachher.png" aria-label="Lagerverwaltung vergrößern" aria-describedby="lager-caption">
+          <img width="2208" height="1442" fetchpriority="high" src="/projekte/lagerverwaltung/nachher.png" alt="Fenster A zeigt noch zwei Netzteile. Der Abgang von drei ist gespeichert, der Auftrag über vier wurde abgelehnt.">
+        </a>
+        <figcaption id="lager-caption"><span>Zwei Buchungen, ein konsistenter Bestand</span><span>Auftrag B −3 · Rest 2</span></figcaption>
+      </figure>
     </section>
-
-    <section class="section software-section" id="projekte" aria-labelledby="software-title">
-      <div class="section-head" id="softwareprojekte"><h2 id="software-title">Softwareprojekte</h2><a href="https://github.com/clsgvp-afk/developer-portfolio">Projektübersicht auf GitHub</a></div>
-      <article class="featured-index"><div><p class="tags">C# · WPF · PHP · PostgreSQL</p><h3>Lagerverwaltung für Windows</h3><p>Der Desktop-Client sucht Artikel, bucht Wareneingänge und Warenausgänge und zeigt die letzten Bewegungen. Zwei gleichzeitige Abbuchungen werden in PostgreSQL am aktuellen Bestand geprüft.</p></div><div class="links"><a href="/projekte/lagerverwaltung/">Fallstudie und Screenshot</a><a href="https://github.com/clsgvp-afk/developer-portfolio/tree/main/projects/lagerverwaltung">Quellcode und Startanleitung</a></div></article>
-      <article class="featured-index"><div><p class="tags">Zahlungsabgleich · SQL</p><h3>Zwei Rechnungen über 720,00 €</h3><p>Für Zahlung ZE-103 kommen zwei Rechnungen desselben Kunden infrage. Die SQL-Regel legt den Fall zur Prüfung vor. In der Demo lassen sich beide Rechnungen direkt vergleichen.</p></div><div class="links"><a href="/projekte/zahlungsabgleich/#technik">Technik und Regeln</a><a href="https://github.com/clsgvp-afk/clsgvp-afk.github.io/tree/main/projekte/zahlungsabgleich">Quellcode und Tests</a></div></article>
-      <div class="code-grid" id="kenntnisse">
-        <article class="code-card">
-          <p class="tags">Python · Ollama · SQLite</p><h3>Local AI Engineer</h3>
-          <p>Eine lokale Kommandozeilenanwendung für Entwicklungsaufgaben. Sie speichert den Arbeitsstand und setzt eine unterbrochene Aufgabe anhand ihrer ID fort.</p>
-          <details class="implementation"><summary>Wie das Fortsetzen funktioniert</summary><p>SQLite speichert Ziel, Status und Arbeitsschritte pro Aufgabe. Die Offline-Tests simulieren Modellantworten, sodass sich diese Abläufe ohne laufendes Ollama testen lassen.</p><a href="https://github.com/clsgvp-afk/developer-portfolio/blob/main/projects/local-ai-engineer/engine/storage.py">SQLite-Speicherung im Code</a></details>
-          <a class="source-link" href="https://github.com/clsgvp-afk/developer-portfolio/tree/main/projects/local-ai-engineer">Quellcode und 72 Offline-Tests</a>
+    <section id="projekte" class="block" aria-labelledby="software-title">
+      <div class="lineup" id="softwareprojekte"><h2 id="software-title">Ausgewählte Projekte</h2><a href="/weitere-projekte/">Weitere Projekte <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+      <div class="cases" id="kenntnisse">
+        <article class="warehouse" id="lagerverwaltung">
+          <div class="copy">
+            <p class="overline">C# · WPF · PHP REST-API · PostgreSQL</p>
+            <h3>Lagerverwaltung für Windows</h3>
+            <p>Fünf Netzteile sind auf Lager. Auftrag A braucht vier, Auftrag B drei. Bei gleichzeitigen Anfragen sperrt meine API die Bestandszeile. Genau ein Auftrag wird gebucht.</p>
+            <p>Im gezeigten Lauf bucht B drei Stück. Für A bleiben nur zwei. Geht die Antwort an B verloren, liefert die API beim erneuten Senden denselben Beleg, ohne nochmals abzubuchen.</p>
+            <div class="linkrow"><a href="/projekte/lagerverwaltung/">Fallstudie</a><a href="https://github.com/clsgvp-afk/developer-portfolio/blob/main/projects/lagerverwaltung/tests/check.py">Integrationstest</a><a href="https://github.com/clsgvp-afk/developer-portfolio/tree/main/projects/lagerverwaltung">Quellcode</a></div>
+          </div>
+          <fieldset class="diagram">
+            <legend>Reihenfolge der Aufträge wählen</legend>
+            <div class="switch">
+              <label><input type="radio" name="first" value="B" checked>B zuerst</label>
+              <label><input type="radio" name="first" value="A">A zuerst</label>
+            </div>
+            <p class="micro">Wer bucht zuerst?</p>
+            <div class="flow">
+              <div><strong>5</strong><small>Bestand</small></div>
+              <span aria-hidden="true"></span>
+              <div><strong><span class="b">−3</span><span class="a">−4</span></strong><small>Auftrag <span class="b">B</span><span class="a">A</span></small></div>
+              <span aria-hidden="true"></span>
+              <div><strong><span class="b">2</span><span class="a">1</span></strong><small>Rest</small></div>
+            </div>
+            <p class="micro outcome" aria-live="polite"><span class="b">A benötigt 4 Stück.</span><span class="a">B benötigt 3 Stück.</span> <span>Abgelehnt · HTTP 409</span></p>
+          </fieldset>
         </article>
-        <article class="code-card">
-          <p class="tags">Java · Gson · ZIP</p><h3>Elseborn Resource Pack Optimizer</h3>
-          <p>Das Werkzeug führt Verweise auf identische Minecraft-Modelle zusammen. Bei einem geprüften Elseborn-Paket entfielen dadurch 728 ungenutzte Kompatibilitätsmodelle.</p>
-          <details class="implementation"><summary>Wie das neue Archiv geprüft wird</summary><p>Der Optimizer berücksichtigt die aktiven Overlays des Pakets und schreibt ein temporäres ZIP. Erst nachdem jeder Eintrag zurückgelesen wurde, ersetzt er das Eingabearchiv.</p><a href="https://github.com/clsgvp-afk/developer-portfolio/blob/main/projects/resource-pack-optimizer/src/elseborn/packfix/AtlasCanonicalizer.java">Verarbeitung in Java</a></details>
-          <a class="source-link" href="https://github.com/clsgvp-afk/developer-portfolio/tree/main/projects/resource-pack-optimizer">Quellcode und Startanleitung</a>
+        <article id="nexus" class="nexus">
+          <div class="copy">
+            <p class="overline">C# · .NET · WPF · Win32</p>
+            <h3>NEXUS Desktop</h3>
+            <p>Mit den Pfeiltasten <kbd>←</kbd> <kbd>→</kbd> wähle ich ein Fenster. <kbd>Enter</kbd> schließt den Umschalter und holt die Anwendung über Win32 in den Vordergrund. Ich kann dort direkt weiterarbeiten.</p>
+            <div class="linkrow"><a href="https://github.com/clsgvp-afk/NEXUS-Desktop/releases/tag/v2.2.18">Release v2.2.18 auf GitHub</a></div>
+          </div>
+          <figure>
+            <a class="shot" href="/assets/img/nexus-fensterwechsel.png" aria-label="Fensterwechsel vergrößern" aria-describedby="nx-caption"><img fetchpriority="low" src="/assets/img/nexus-fensterwechsel.png" width="2240" height="600" alt="Der Fensterumschalter zeigt die Lagerverwaltung zwischen zwei Browserfenstern."></a>
+            <figcaption id="nx-caption">Im Test wechselte der Fokus vom Zahlungsabgleich zur Lagerverwaltung.</figcaption>
+          </figure>
         </article>
-      </div>
-      <div class="compact-projects">
-        <article><div class="small-stack">PHP · HTTP · JSON</div><div><h3>Product Catalog API</h3><p>Ein HTTP-Endpunkt durchsucht einen Produktkatalog nach Suchbegriff und Kategorie und liefert die Ergebnisse als JSON.</p></div><a href="https://github.com/clsgvp-afk/developer-portfolio/tree/main/demos/product-catalog-api">API und Beispiele</a></article>
-        <article><div class="small-stack">C# · .NET 8</div><div><h3>Project Status Report</h3><p>Eine Konsolenanwendung validiert Projektdaten aus JSON und fasst offene Aufgaben in einem Bericht zusammen.</p></div><a href="https://github.com/clsgvp-afk/developer-portfolio/tree/main/demos/project-status-report">C#-Demo ansehen</a></article>
-        <article><div class="small-stack">Python · NBT</div><div><h3>Region Chest Inspector</h3><p>Liest Truheninhalte aus Minecraft-Regiondateien und exportiert die strukturierten Daten als JSON.</p></div><a href="https://github.com/clsgvp-afk/developer-portfolio/tree/main/projects/region-chest-inspector">Parser ansehen</a></article>
+        <article class="utility" id="diskpulse">
+          <p class="overline">C# · .NET · WPF · Windows ETW</p>
+          <h3>DiskPulse</h3>
+          <p>Welcher Prozess schreibt auf die Festplatte? DiskPulse ordnet Windows-Ereignisse einem Prozess und einer Datei zu. Den Zielordner finde ich auch nach dem Speichern der Sitzung wieder.</p>
+          <fieldset class="steps">
+            <legend>Aufnahme von DiskPulse wählen</legend>
+            <div class="switch">
+              <label><input type="radio" name="disk" value="process" checked>Prozess</label>
+              <label><input type="radio" name="disk" value="log">Protokoll</label>
+              <label><input type="radio" name="disk" value="history">Verlauf</label>
+            </div>
+            <div aria-live="polite">
+              <figure>
+                <a class="shot" href="/assets/img/diskpulse-prozess.png" aria-label="DiskPulse – Prozess vergrößern" aria-describedby="disk-1"><img width="2420" height="1272" fetchpriority="low" src="/assets/img/diskpulse-prozess.png" alt="Ausgewählter Prozess CsvExport.exe mit einer Datei und 704 KiB Schreibaktivität."></a>
+                <figcaption id="disk-1">Ich wähle <code>CsvExport.exe</code>. Der Prozess hat in eine Datei im Ordner <code>DiskPulseTest</code> geschrieben.</figcaption>
+              </figure>
+              <figure>
+                <a class="shot" href="/assets/img/diskpulse-protokoll.png" aria-label="DiskPulse – Protokoll vergrößern" aria-describedby="disk-2"><img width="2420" height="1272" fetchpriority="low" src="/assets/img/diskpulse-protokoll.png" alt="Gefiltertes Dateiprotokoll mit dem Export Bestand-233013.csv."></a>
+                <figcaption id="disk-2">Im Protokoll finde ich <code>Bestand-233013.csv</code>. ETW meldet 704 KiB Schreibaktivität. Die fertige Datei ist 512 KiB groß.</figcaption>
+              </figure>
+              <figure>
+                <a class="shot" href="/assets/img/diskpulse-verlauf.png" aria-label="DiskPulse – Verlauf vergrößern" aria-describedby="disk-3"><img width="2420" height="1272" fetchpriority="low" src="/assets/img/diskpulse-verlauf.png" alt="Erneut geladene Sitzung mit Prozess, Zielordner und Schreibvolumen."></a>
+                <figcaption id="disk-3">Die gespeicherte Sitzung zeigt wieder <code>CsvExport.exe</code>, 704 KiB und den Zielordner. Der Dateiname steht im Protokoll.</figcaption>
+              </figure>
+            </div>
+          </fieldset>
+        </article>
+        <article class="utility" id="servo">
+          <p class="overline">Rust · Tauri · React · TypeScript</p>
+          <h3>Servo</h3>
+          <p>Die Suche nach „Spooler“ zeigt den Windows-Druckdienst. Servo berücksichtigt Status und Berechtigungen bei der Auswahl der Aktionen. Der Dienst läuft und startet automatisch.</p>
+          <figure>
+            <p class="service-info">Druckdienst im Detail <code>Spooler</code></p>
+            <a class="shot" href="/assets/img/servo-spooler.png" aria-label="Dienstansicht vergrößern" aria-describedby="servo-caption"><img width="1784" height="928" fetchpriority="low" src="/assets/img/servo-spooler.png" alt="Servo zeigt Spooler als laufend, mit automatischem Start und den Optionen Disable und Stop."></a>
+            <figcaption id="servo-caption">Die React-Ansicht zeigt „Stop“ und „Disable“. Für die Aufnahme hat ein schreibgeschützter Adapter nur den Druckdienst aus Windows ausgelesen.</figcaption>
+          </figure>
+        </article>
       </div>
     </section>
-
-    <section class="section" id="lebenslauf"><div class="two">
-      <div><h2>Lebenslauf</h2><p>Seit September 2025 besuche ich die zweijährige Berufsfachschule für Wirtschaft in Achern. Die Mittlere Reife ist für 2027 geplant.</p><div class="links"><a href="/cv.pdf?v=20261129" download="Lebenslauf-Oleksandr-Lezhnov.pdf">Lebenslauf herunterladen</a></div></div>
-      <div class="contact" id="kontakt"><h2>Kontakt</h2><p>Ich freue mich über eine Nachricht zu einer Teilzeitstelle in der Softwareentwicklung.</p><a class="button primary" href="mailto:clsgvp@gmail.com?subject=Teilzeitstelle%20Softwareentwicklung">E-Mail schreiben</a><p class="caption">clsgvp@gmail.com</p></div>
-    </div></section>
-
-    <section class="section" id="webprojekte" aria-labelledby="wordpress-title">
-      <div class="section-head"><h2 id="wordpress-title">Weitere Webprojekte mit WordPress</h2><p>Zwei fiktive Betriebe mit eigenen Themes und Plugins. Die statischen Vorschauen zeigen die Bedienoberflächen.</p></div>
-      <article class="project">
-        <div class="project-image"><a href="/projekte/handwerkpilot/"><img loading="lazy" src="/assets/img/hp-admin-liste.webp" alt="WordPress-Adminliste mit fiktiven Serviceanfragen" width="1440" height="900"></a></div>
-        <div><p class="tags">WordPress · PHP · JavaScript</p><h3>Serviceportal für Handwerksbetriebe</h3><p>Ein Elektrofachbetrieb nimmt Anfragen über ein mehrstufiges Formular entgegen. Im WordPress-Admin lassen sich der Status ändern und interne Notizen ergänzen.</p><div class="links"><a href="/projekte/handwerkpilot/">Fallstudie</a><a href="/handwerkpilot/">Statische Vorschau</a><a href="https://github.com/clsgvp-afk/service-business-website">Quellcode</a></div></div>
+    <section class="tryout block" aria-labelledby="try-title">
+      <h2 id="try-title">Im Browser ausprobieren</h2>
+      <article id="zahlungsabgleich">
+        <div class="copy">
+          <p class="overline">Python · SQLite · JavaScript</p>
+          <h3>Zahlungsabgleich</h3>
+          <p>Zu ZE-103 passen zwei Rechnungen über je 720&nbsp;€. Ohne Referenz bleibt die Zahlung zur Prüfung offen. Vergleichen Sie die drei CSV-Zeilen oder importieren Sie eigene Daten und exportieren Sie das Ergebnis.</p>
+          <div class="linkrow"><a href="/projekte/zahlungsabgleich/?ansicht=pruefen#ergebnisse">Mehrdeutige Zahlung prüfen</a><a href="https://github.com/clsgvp-afk/clsgvp-afk.github.io/tree/main/projekte/zahlungsabgleich">Quellcode</a></div>
+        </div>
+        <a class="proof" href="/projekte/zahlungsabgleich/?ansicht=pruefen#ergebnisse" aria-label="Prüffall ZE-103 in der Demo ansehen">
+            <picture>
+              <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="/assets/img/ze-103-mobil-dark.png">
+              <source media="(max-width: 600px)" srcset="/assets/img/ze-103-mobil.png">
+              <source media="(prefers-color-scheme: dark)" srcset="/assets/img/ze-103-dark.png">
+              <img src="/assets/img/ze-103.png" width="1428" height="588" fetchpriority="low" alt="ZE-103 ohne Referenz. Die Rechnungen RE-26043 und RE-26044 lauten beide auf 720 Euro.">
+            </picture>
+        </a>
       </article>
-      <article class="project">
-        <div class="project-image"><a href="/projekte/morgenbrot/"><img loading="lazy" src="/assets/img/mb-admin-vorbestellungen.webp" alt="WordPress-Adminliste mit fiktiven Vorbestellungen" width="1440" height="900"></a></div>
-        <div><p class="tags">WordPress · PHP</p><h3>Website für eine Bäckerei</h3><p>Ein Produktkatalog verknüpft Sortiment, Filialen und Vorbestellungen. Theme und Funktionsplugin lassen sich getrennt weiterentwickeln.</p><div class="links"><a href="/projekte/morgenbrot/">Fallstudie</a><a href="/morgenbrot-full/">Statische Vorschau</a><a href="https://github.com/clsgvp-afk/bakery-website">Quellcode</a></div></div>
-      </article>
-      <aside class="qa-note"><h3>Ein Formularfehler im Detail</h3><p>Eine CSS-Regel blendete die Absende-Schaltfläche schon im ersten Schritt ein. Der QA-Bericht zeigt den Fehler, die Korrektur und den Regressionstest.</p><a href="/qa-bericht/">QA-Bericht lesen</a></aside>
+      <p class="archive" id="webprojekte"><a href="/weitere-projekte/#webprojekte" id="wordpress-title">Weitere Webprojekte</a></p>
+    </section>
+    <section id="lebenslauf" class="split block">
+      <div><h2>Lebenslauf</h2><p>Seit September 2025 besuche ich die zweijährige Berufsfachschule für Wirtschaft in Achern. Die Mittlere Reife strebe ich für 2027 an.</p>
+        <a href="/cv.pdf">Lebenslauf (PDF) <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+      <div id="kontakt"><h2>Kontakt</h2><p>Sie entwickeln Anwendungen für den Arbeitsalltag und möchten mehr über ein Projekt erfahren? Schreiben Sie mir gerne.</p>
+        <a href="mailto:clsgvp@gmail.com">clsgvp@gmail.com <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
     </section>
   </main>
-  <footer class="footer"><div class="wrap"><span>Oleksandr Lezhnov · Achern</span><span><a href="https://github.com/clsgvp-afk">GitHub</a> · <a href="mailto:clsgvp@gmail.com">E-Mail</a></span></div></footer>
-  <script src="/assets/site.js" defer></script>
+  <footer class="frame"><span>Oleksandr Lezhnov · Achern</span><a href="https://github.com/clsgvp-afk">GitHub</a><a href="mailto:clsgvp@gmail.com">clsgvp@gmail.com</a></footer>
+  <dialog id="aufnahme" aria-labelledby="bildtitel">
+    <div><p id="bildtitel"></p><form method="dialog"><button type="submit" autofocus>Schließen <span aria-hidden="true">×</span></button></form></div>
+    <div class="bild"></div>
+  </dialog>
 </body>
 </html>
