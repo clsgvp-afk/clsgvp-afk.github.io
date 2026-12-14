@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="NEXUS Desktop für Windows 11 von Oleksandr Lezhnov. NEXUS Island im Video, sieben Designs im Vergleich und Arbeitsbereiche für offene Fenster.">
+  <title>NEXUS Desktop für Windows 11 · Oleksandr Lezhnov</title>
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/portfolio.css">
+  <link rel="stylesheet" href="/assets/nexus.css">
+  <script defer src="/assets/aufnahmen.js"></script>
+  <script defer src="video.js"></script>
+</head>
+<body class="nx-page">
+  <a class="skip" href="#inhalt">Zum Inhalt</a>
+  <header class="mast"><div class="frame">
+    <a class="brand" href="/">Oleksandr Lezhnov</a>
+    <nav id="nav" aria-label="Hauptnavigation">
+      <a href="/#projekte">Projekte</a><a href="/#lebenslauf">Lebenslauf</a><a href="/#kontakt">Kontakt</a>
+      <a class="git" href="https://github.com/clsgvp-afk">GitHub <svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+    </nav>
+  </div></header>
+  <main id="inhalt">
+    <section class="nx-hero" aria-labelledby="product-name">
+      <div class="frame nx-hero-inner">
+        <div>
+          <a class="nx-back" href="/#nexus">← Zurück zu den Projekten</a>
+          <h1 id="product-name"><img width="256" height="256" src="/projekte/nexus-desktop/nexus.png" alt="">NEXUS Desktop</h1>
+          <p class="nx-lede">Ich habe NEXUS für Windows&nbsp;11 entwickelt, um Musik und Timer am Bildschirmrand zu steuern, die Taskleiste anzupassen und Fenster nach Aufgaben zu gruppieren.</p>
+          <div class="actions">
+            <a class="button primary" href="https://github.com/clsgvp-afk/NEXUS-Desktop/releases/tag/v2.2.18">Auf GitHub ansehen <span aria-hidden="true">↗</span></a>
+            <a href="#designs">Designs vergleichen <span aria-hidden="true">↓</span></a>
+          </div>
+          <p class="nx-version">Version 2.2.18 &nbsp;·&nbsp; C# / .NET / WPF / Win32</p>
+        </div>
+        <figure>
+          <div class="nx-film">
+            <video controls playsinline preload="none" width="880" height="576" poster="island-poster.jpg" aria-label="NEXUS Island in Aktion" aria-describedby="clip-details">
+              <source src="island.mp4" type="video/mp4">
+              <a href="island.mp4">Video öffnen</a>
+            </video>
+            <button type="button" class="nx-play" hidden>Island abspielen</button>
+          </div>
+          <a hidden class="nx-fallback" href="island.mp4">Video als MP4 öffnen</a>
+          <figcaption id="clip-details">NEXUS Island · Musik, Fokus-Timer und Designs <span>14 Sek. · Beispieldaten</span></figcaption>
+        </figure>
+      </div>
+    </section>
+    <div class="frame">
+      <section id="island" class="nx-feature" aria-labelledby="island-title">
+        <div class="nx-copy">
+          <p class="overline">NEXUS Island</p>
+          <h2 id="island-title">Musik und Timer am Bildschirmrand</h2>
+          <p>Ich starte 25 Minuten Fokuszeit und klappe Island ein. Die Restzeit bleibt sichtbar. Beim Musikhören zeigt dieselbe Leiste das Cover und die aktuelle Liedzeile.</p>
+          <p>Ich habe Island als eigenen Prozess an NEXUS angebunden. Wer nur den Timer braucht, kann den Zugriff auf Netzwerk und Zwischenablage einzeln abschalten.</p>
+          <p class="nx-credit">Basis von Island ist <a href="https://github.com/Fuwni/dynamic-island-windows">Dynamic Island for Windows</a> unter der <a href="Island-LICENSE.txt">MIT-Lizenz</a>.</p>
+        </div>
+        <fieldset class="nx-studio">
+          <legend>Island-Ansicht mit Beispieldaten auswählen</legend>
+              <label><input type="radio" name="island" value="time" checked>Fokus</label>
+              <figure class="nx-frame nx-time">
+                <a class="shot" href="/projekte/nexus-desktop/timer.png" aria-label="Fokus-Timer vergrößern"><img src="/projekte/nexus-desktop/timer.png" width="1328" height="626" fetchpriority="low" alt="Im Pomodoro-Modus läuft die erste von vier Arbeitsphasen. Der Timer steht bei 24:59."></a>
+                <figcaption>Nach dem Einklappen zeigt Island die Restzeit oben am Bildschirm.</figcaption>
+              </figure>
+              <label><input type="radio" name="island" value="music">Musik</label>
+              <figure class="nx-frame nx-music">
+                <a class="shot" href="/projekte/nexus-desktop/musik.png" aria-label="Musikansicht vergrößern"><img src="/projekte/nexus-desktop/musik.png" width="1608" height="898" fetchpriority="low" alt="NEXUS Island mit Wiedergabesteuerung, Lautstärke und synchronisiertem Liedtext aus den Beispieldaten."></a>
+                <figcaption>Die aktive Liedzeile erscheint auch in der kompakten Ansicht.</figcaption>
+              </figure>
+              <label><input type="radio" name="island" value="settings">Aussehen</label>
+              <figure class="nx-frame nx-settings">
+                <a class="shot" href="/projekte/nexus-desktop/aussehen.png" aria-label="Island-Designs vergrößern"><img src="/projekte/nexus-desktop/aussehen.png" width="1488" height="1084" fetchpriority="low" alt="Die Einstellungen zeigen unter anderem die Designs Ozean, Graphit und Wald."></a>
+                <figcaption>Poppy folgt dem Mauszeiger. Für den Blick und das Blinzeln zeichne ich Pupillen und Augenlider in getrennten Ebenen.</figcaption>
+              </figure>
+          <div class="pill-images">
+                <img class="pill pill-time" src="timer-kompakt.png" width="512" height="164" alt="Die kompakte Anzeige zeigt eine Sekunde später noch 24:58 Minuten.">
+                <img class="pill pill-music" src="musik-kompakt.png" width="900" height="164" alt="Die kompakte Musikanzeige mit Poppy, Cover und Liedzeile.">
+                <img class="pill pill-settings" src="poppy.png" width="512" height="164" alt="Kompakte Uhr mit der Figur Poppy.">
+          </div>
+        </fieldset>
+      </section>
+      <section id="designs" class="nx-feature" aria-labelledby="design-title">
+        <div class="nx-copy">
+          <p class="overline">Design-Editor</p>
+          <h2 id="design-title">Sieben Designs im Vergleich</h2>
+          <p>Im WPF-Editor kann ich Farben, Ecken und Unschärfe direkt am Fenster ausprobieren. NEXUS speichert das Design erst, wenn ich es übernehme. Über eine JSON-Datei kann ich es auf einen zweiten Rechner übertragen.</p>
+        </div>
+        <fieldset class="nx-presets">
+          <legend>Aufnahmen aus dem Design-Editor</legend>
+          <label style="--base:#101218; --tone:#8B9DFF"><input type="radio" name="design" value="dark" checked>Dark Glass</label>
+          <figure>
+            <a class="shot" href="/projekte/nexus-desktop/design-dark.png" aria-label="NEXUS – Dark Glass vergrößern"><img src="/projekte/nexus-desktop/design-dark.png" width="2220" height="1520" fetchpriority="low" alt="Die Vorlage Dark Glass im Themeneditor von NEXUS Desktop."></a>
+          </figure>
+          <label style="--base:#f3f4fa; --tone:#4c5fd5"><input type="radio" name="design" value="light">Light</label>
+          <figure>
+            <a class="shot" href="/projekte/nexus-desktop/design-light.png" aria-label="NEXUS – Light vergrößern"><img src="/projekte/nexus-desktop/design-light.png" width="2220" height="1520" fetchpriority="low" alt="Die Vorlage Light im Themeneditor von NEXUS Desktop."></a>
+          </figure>
+          <label style="--base:#080a12; --tone:#00e5ff"><input type="radio" name="design" value="cyberpunk">Cyberpunk</label>
+          <figure>
+            <a class="shot" href="/projekte/nexus-desktop/design-cyberpunk.png" aria-label="NEXUS – Cyberpunk vergrößern"><img src="/projekte/nexus-desktop/design-cyberpunk.png" width="2220" height="1520" fetchpriority="low" alt="Die Vorlage Cyberpunk im Themeneditor von NEXUS Desktop."></a>
+          </figure>
+          <label style="--base:#000000; --tone:#ff2d95"><input type="radio" name="design" value="amoled">AMOLED</label>
+          <figure>
+            <a class="shot" href="/projekte/nexus-desktop/design-amoled.png" aria-label="NEXUS – AMOLED vergrößern"><img src="/projekte/nexus-desktop/design-amoled.png" width="2220" height="1520" fetchpriority="low" alt="Die Vorlage AMOLED im Themeneditor von NEXUS Desktop."></a>
+          </figure>
+          <label style="--base:#f7f8fa; --tone:#4c5fd5"><input type="radio" name="design" value="minimal">Minimal</label>
+          <figure>
+            <a class="shot" href="/projekte/nexus-desktop/design-minimal.png" aria-label="NEXUS – Minimal vergrößern"><img src="/projekte/nexus-desktop/design-minimal.png" width="2220" height="1520" fetchpriority="low" alt="Die Vorlage Minimal im Themeneditor von NEXUS Desktop."></a>
+          </figure>
+          <label style="--base:#0b0e14; --tone:#89dceb"><input type="radio" name="design" value="hyprland">Hyprland</label>
+          <figure>
+            <a class="shot" href="/projekte/nexus-desktop/design-hyprland.png" aria-label="NEXUS – Hyprland vergrößern"><img src="/projekte/nexus-desktop/design-hyprland.png" width="2220" height="1520" fetchpriority="low" alt="Die Vorlage Hyprland im Themeneditor von NEXUS Desktop."></a>
+          </figure>
+          <label style="--base:#050505; --tone:#ffd400"><input type="radio" name="design" value="contrast">High Contrast</label>
+          <figure>
+            <a class="shot" href="/projekte/nexus-desktop/design-contrast.png" aria-label="NEXUS – High Contrast vergrößern"><img src="/projekte/nexus-desktop/design-contrast.png" width="2220" height="1520" fetchpriority="low" alt="Die Vorlage High Contrast im Themeneditor von NEXUS Desktop."></a>
+          </figure>
+        </fieldset>
+      </section>
+      <section class="nx-pair" aria-label="Windows anpassen">
+        <article id="taskleiste">
+          <p class="overline">Windows 11 · Windhawk</p>
+          <h2>Taskleiste anpassen</h2>
+          <p>Mit dem Windows 11 Taskbar Styler passe ich Rahmen, Abstände und Rundungen an. Ein zweites Windhawk-Modul animiert die Symbole. Die Änderungen kann ich ausprobieren, speichern oder zurücknehmen.</p>
+          <a class="shot" href="/projekte/nexus-desktop/taskleiste.png" aria-label="Taskleiste vergrößern"><img src="/projekte/nexus-desktop/taskleiste.png" width="2220" height="1520" fetchpriority="low" alt="Die Einstellungen des Windows 11 Taskbar Styler in NEXUS mit Werten für Ecken und Rahmen."></a>
+        </article>
+        <article id="arbeitsbereiche">
+          <p class="overline">Fensterverwaltung · Win32</p>
+          <h2>Fenster nach Aufgaben ordnen</h2>
+          <p>Bis zu neun Arbeitsbereiche gruppieren offene Fenster. Im Testprofil wechsle ich von „Entwicklung“ zu „Recherche“. NEXUS merkt sich, welche Fenster zu welchem Bereich gehören.</p>
+          <a class="shot" href="/projekte/nexus-desktop/arbeitsbereiche.png" aria-label="Arbeitsbereiche vergrößern"><img src="/projekte/nexus-desktop/arbeitsbereiche.png" width="2220" height="1520" fetchpriority="low" alt="Recherche ist der aktive zweite von vier Arbeitsbereichen im Testprofil."></a>
+        </article>
+      </section>
+      <section class="nx-feature nx-end" id="fensterwechsel" aria-labelledby="windows-title">
+        <div class="nx-copy">
+          <p class="overline">App Switcher</p>
+          <h2 id="windows-title">Ein Fenster nach vorn holen</h2>
+          <p>Mit den Pfeiltasten <kbd>←</kbd> <kbd>→</kbd> wähle ich ein offenes Fenster. <kbd>Enter</kbd> schließt die Auswahl und aktiviert das Fenster über Win32.</p>
+          <div class="linkrow"><a href="https://github.com/clsgvp-afk/NEXUS-Desktop/releases/tag/v2.2.18">Release v2.2.18 auf GitHub</a></div>
+        </div>
+        <figure>
+          <a class="shot" href="/assets/img/nexus-fensterwechsel.png" aria-label="Fensterwechsel vergrößern"><img src="/assets/img/nexus-fensterwechsel.png" width="2240" height="600" fetchpriority="low" alt="Zwischen zwei Browserfenstern ist die Lagerverwaltung ausgewählt."></a>
+          <figcaption>Im Test wechselte der Fokus vom Zahlungsabgleich zur Lagerverwaltung.</figcaption>
+        </figure>
+      </section>
+    </div>
+  </main>
+  <footer class="frame"><span>Oleksandr Lezhnov · Achern</span><a href="https://github.com/clsgvp-afk">GitHub</a><a href="mailto:clsgvp@gmail.com">clsgvp@gmail.com</a></footer>
+  <dialog id="aufnahme" aria-labelledby="bildtitel">
+    <div><p id="bildtitel"></p><form method="dialog"><button type="submit" autofocus>Schließen <span aria-hidden="true">×</span></button></form></div>
+    <div class="bild"></div>
+  </dialog>
+</body>
+</html>

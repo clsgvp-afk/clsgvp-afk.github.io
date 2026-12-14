@@ -8,6 +8,7 @@
   <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script defer src="/assets/aufnahmen.js"></script>
   <link rel="stylesheet" href="/assets/portfolio.css">
+  <link rel="stylesheet" href="/assets/nexus.css">
 </head>
 <body class="home">
   <a class="skip" href="#inhalt">Zum Inhalt</a>
@@ -65,17 +66,40 @@
             <p class="micro outcome" aria-live="polite"><span class="b">A benötigt 4 Stück.</span><span class="a">B benötigt 3 Stück.</span> <span>Abgelehnt · HTTP 409</span></p>
           </fieldset>
         </article>
-        <article id="nexus" class="nexus">
-          <div class="copy">
+        <article class="nexus" id="nexus" aria-labelledby="nexus-title">
+          <div class="nx-intro">
             <p class="overline">C# · .NET · WPF · Win32</p>
-            <h3>NEXUS Desktop</h3>
-            <p>Mit den Pfeiltasten <kbd>←</kbd> <kbd>→</kbd> wähle ich ein Fenster. <kbd>Enter</kbd> schließt den Umschalter und holt die Anwendung über Win32 in den Vordergrund. Ich kann dort direkt weiterarbeiten.</p>
-            <div class="linkrow"><a href="https://github.com/clsgvp-afk/NEXUS-Desktop/releases/tag/v2.2.18">Release v2.2.18 auf GitHub</a></div>
+            <h3 id="nexus-title"><img width="256" height="256" src="/projekte/nexus-desktop/nexus.png" alt="">NEXUS Desktop</h3>
+            <p>NEXUS Island zeigt Musik und Timer am oberen Bildschirmrand. In meiner Windows-App gruppiere ich Fenster nach Aufgabe, entwerfe eigene Designs und passe die Taskleiste über Windhawk an.</p>
+            <div class="actions">
+              <a class="button primary" href="/projekte/nexus-desktop/">NEXUS entdecken <span aria-hidden="true">→</span></a>
+              <a href="https://github.com/clsgvp-afk/NEXUS-Desktop/releases/tag/v2.2.18">Release v2.2.18 <span aria-hidden="true">↗</span></a>
+            </div>
           </div>
-          <figure>
-            <a class="shot" href="/assets/img/nexus-fensterwechsel.png" aria-label="Fensterwechsel vergrößern" aria-describedby="nx-caption"><img fetchpriority="low" src="/assets/img/nexus-fensterwechsel.png" width="2240" height="600" alt="Der Fensterumschalter zeigt die Lagerverwaltung zwischen zwei Browserfenstern."></a>
-            <figcaption id="nx-caption">Im Test wechselte der Fokus vom Zahlungsabgleich zur Lagerverwaltung.</figcaption>
-          </figure>
+          <fieldset class="nx-studio">
+            <legend>Ansicht von NEXUS Desktop wählen</legend>
+              <label><input type="radio" name="nexus" value="music" checked>Island</label>
+              <figure class="nx-frame nx-music">
+                <img class="nx-compact" src="/projekte/nexus-desktop/musik-kompakt.png" width="900" height="164" alt="Kompakte Anzeige mit Poppy, Albumcover und Liedzeile.">
+                <a class="shot" href="/projekte/nexus-desktop/musik.png" aria-label="Musikansicht vergrößern"><img src="/projekte/nexus-desktop/musik.png" width="1608" height="898" fetchpriority="low" alt="NEXUS Island mit Wiedergabesteuerung, Lautstärke und synchronisiertem Liedtext aus den Beispieldaten."></a>
+                <figcaption>Musiksteuerung und kompakte Liedzeile · Beispieldaten</figcaption>
+              </figure>
+              <label><input type="radio" name="nexus" value="editor">Designs</label>
+              <figure class="nx-frame nx-editor">
+                <a class="shot" href="/projekte/nexus-desktop/design-dark.png" aria-label="Designauswahl vergrößern"><img src="/projekte/nexus-desktop/design-dark.png" width="2220" height="1520" fetchpriority="low" alt="Das NEXUS-Einstellungsfenster mit sieben Vorlagen, Farbfeldern und Reglern."></a>
+                <figcaption>Sieben Vorlagen mit anpassbaren Farben, Rundungen und Unschärfe.</figcaption>
+              </figure>
+              <label><input type="radio" name="nexus" value="taskbar">Taskleiste</label>
+              <figure class="nx-frame nx-taskbar">
+                <a class="shot" href="/projekte/nexus-desktop/taskleiste.png" aria-label="Taskleisteneinstellungen vergrößern"><img src="/projekte/nexus-desktop/taskleiste.png" width="2220" height="1520" fetchpriority="low" alt="Einstellungen für Rahmen und Rundung im Windows 11 Taskbar Styler."></a>
+                <figcaption>Mit Windhawk passe ich Rahmen, Abstände und Symbolanimationen an.</figcaption>
+              </figure>
+              <label><input type="radio" name="nexus" value="windows">Fenster</label>
+              <figure class="nx-frame nx-windows">
+                <a class="shot" href="/assets/img/nexus-fensterwechsel.png" aria-label="Fensterwechsel vergrößern"><img src="/assets/img/nexus-fensterwechsel.png" width="2240" height="600" fetchpriority="low" alt="Zwischen zwei Browserfenstern ist die Lagerverwaltung ausgewählt."></a>
+                <figcaption>Pfeiltasten und Enter bringen die Lagerverwaltung in den Vordergrund.</figcaption>
+              </figure>
+          </fieldset>
         </article>
         <article class="utility" id="diskpulse">
           <p class="overline">C# · .NET · WPF · Windows ETW</p>

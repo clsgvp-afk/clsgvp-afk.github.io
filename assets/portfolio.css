@@ -80,7 +80,6 @@ figcaption span:first-child {color:var(--ink);font-weight:600}
 /* Individual project evidence. The links still open the files without JS. */
 .shot {position:relative;display:block;cursor:zoom-in;border-radius:12px}
 .shot img {border-radius:inherit}
-.nexus .shot {background:#0e1320}
 .shot::after {
   content:"";position:absolute;bottom:10px;right:10px;width:32px;height:32px;
   background:#132526e8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='white' stroke-width='1.8' fill='none'%3E%3Cpath d='M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5'/%3E%3C/svg%3E") center/18px no-repeat;
@@ -117,7 +116,7 @@ dialog button span {font-size:24px;line-height:1}
 
 /* Project sequence */
 .cases {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 4.5%}
-.warehouse,.nexus,.tryout article {
+.warehouse,.tryout article {
   display:grid;grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr);
   grid-column:1/-1;align-items:center;gap:6%
 }
@@ -157,7 +156,6 @@ dialog button span {font-size:24px;line-height:1}
 .flow>span:after {content:"";position:absolute;width:7px;height:7px;border:solid var(--quiet);border-width:1px 1px 0 0;right:0;top:-3.5px;transform:rotate(45deg)}
 .outcome {display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;padding-top:16px;border-top:1px solid var(--grid);color:var(--ink)}
 .outcome>span:last-child {color:var(--secondary)}
-.nexus {grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);padding:4px 0 46px;border-bottom:1px solid var(--rule)}
 kbd {display:inline-block;font-weight:600;font-family:inherit;font-size:.85em;border:1px solid var(--rule);border-bottom-width:2px;border-radius:5px;padding:0 .4em;background:var(--paper);color:var(--ink)}
 .cases figcaption {display:block;line-height:1.55}
 .utility {display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0;min-width:0}
@@ -207,7 +205,7 @@ code {font: .92em Consolas, monospace; overflow-wrap:anywhere}
   .intro {gap:3%;grid-template-columns:1fr 1fr}
   #intro-title {font-size:3.8vw}
   .screen {padding:5% 3%}
-  .cases,.split,.walk,.warehouse,.nexus,.tryout article {column-gap:4%}
+  .cases,.split,.walk,.warehouse,.tryout article {column-gap:4%}
   .walk {grid-template-columns:1.2fr 1fr}
   .diagram {padding-inline:4%}
   .diagram .switch {right:4%}
@@ -216,14 +214,13 @@ code {font: .92em Consolas, monospace; overflow-wrap:anywhere}
 }
 @media(max-width:940px) {
   .frame {width:min(680px,90%)}
-  .intro,.cases,.split,.compact,.walk,.warehouse,.nexus,.tryout article,.utility {display:block}
+  .intro,.cases,.split,.compact,.walk,.warehouse,.tryout article,.utility {display:block}
   h1 {font-size:clamp(28px,8.5vw,56px);overflow-wrap:anywhere}
   #intro-title {font-size:min(7.6vw,53px)}
   .intro {padding:42px 0}
   .intro .lead {max-width:60ch}
   .intro figure,.cases article+article,.split>div+div,.walk figure+div {margin-top:36px}
-  .nexus {padding:0 0 34px}
-  .nexus figure,.diagram,.proof {margin-top:24px}
+  .diagram,.proof {margin-top:24px}
   .compact p:not(.overline) {margin:12px 0}
   .block {padding-block:36px}
   .mast .frame {min-height:74px}
